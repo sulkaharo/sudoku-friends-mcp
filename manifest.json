@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.3",
+  "name": "sudoku-friends",
+  "display_name": "Sudoku & Friends",
+  "version": "0.2.0",
+  "description": "Play handcrafted classic and variant Sudoku puzzles, track your Social Journey, and add friends right inside Claude.",
+  "long_description": "Play handcrafted classic and variant Sudoku puzzles (Killer, Thermo, Gears, Dozen Lines, Bridges, Lanterns, and 70+ rulesets) from sudoku.sulka.net with an interactive MCP App board, 4-chapter Social Journey, friend codes, puzzle gifts, and spoiler-safe coaching hints.",
+  "author": {
+    "name": "Solvik",
+    "url": "https://sudoku.sulka.net"
+  },
+  "homepage": "https://sudoku.sulka.net",
+  "icon": "assets/logo.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"],
+      "env": {
+        "SUDOKU_BASE_URL": "https://sudoku.sulka.net"
+      }
+    }
+  },
+  "tools": [
+    { "name": "play_sudoku", "description": "Open the interactive Sudoku board, Journey, or Friends view" },
+    { "name": "list_variants", "description": "Browse available Sudoku variants and spoiler-free rules" },
+    { "name": "get_journey_progress", "description": "View your 4-chapter Journey progress and friends on the trail" },
+    { "name": "get_friends", "description": "View your friend code, requests, mutual friends, and gifts" },
+    { "name": "create_profile", "description": "Create an opt-in Sudoku & Friends profile" },
+    { "name": "add_friend", "description": "Add a friend by code or accept an incoming request" },
+    { "name": "send_gift", "description": "Send an earned puzzle gift to a mutual friend" },
+    { "name": "get_puzzle_hint", "description": "Get a verified, spoiler-safe coaching hint for your active board" }
+  ]
+}

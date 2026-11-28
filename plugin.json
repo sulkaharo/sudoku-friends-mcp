@@ -1,0 +1,18 @@
+{
+  "name": "sudoku-friends",
+  "displayName": "Sudoku & Friends",
+  "version": "0.1.0",
+  "description": "Play handcrafted classic and variant Sudoku puzzles and brain teasers right inside Antigravity — great for a quick break while waiting on builds or tests. Powered by sudoku.sulka.net with Killer, Thermo, Gears, Dozen Lines, Bridges, Lanterns, and 70+ rulesets.",
+  "logo": "assets/logo.png",
+  "homepage": "https://sudoku.sulka.net",
+  "repository": "https://github.com/sulkaharo/sudoku-friends-mcp",
+  "author": {
+    "name": "Solvik",
+    "url": "https://sudoku.sulka.net"
+  },
+  "suggestedPrompts": [
+    "Give me a quick Sudoku puzzle while this builds",
+    "Give me a medium variant Sudoku brain teaser",
+    "What Sudoku variants do you have?"
+  ]
+}

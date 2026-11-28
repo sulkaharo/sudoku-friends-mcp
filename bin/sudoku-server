@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+find_node() {
+  if command -v node >/dev/null 2>&1; then
+    command -v node
+    return 0
+  fi
+  for candidate in \
+    /opt/homebrew/bin/node \
+    /usr/local/bin/node \
+    "$HOME"/.nvm/versions/node/*/bin/node \
+    "$HOME"/.volta/bin/node \
+    "$HOME"/.fnm/current/bin/node; do
+    if [ -x "$candidate" ]; then
+      echo "$candidate"
+      return 0
+    fi
+  done
+  echo "sudoku-friends: node not found on PATH" >&2
+  exit 127
+}
+
+NODE_BIN="$(find_node)"
+exec "$NODE_BIN" "$ROOT/server/index.mjs" "$@"
